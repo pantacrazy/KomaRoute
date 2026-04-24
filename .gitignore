@@ -1,0 +1,91 @@
+# === Compiled ===
+# Build results
+bin/
+obj/
+out/
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+[x86]/
+[x64]/
+[Bb]inaries/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.exe
+*.dll
+*.pdb
+*.exe~
+*.dll~
+*.pdb~
+*.cache
+*.泌.[0-9][0-9][0-9].*
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.msix
+*.appx
+
+# === .NET ===
+[Pp]ackages/
+*.nupkg
+project.nuget.cache
+project.assets.json
+*.project.nuget.*
+*.g.targets
+*.g.props
+NuGet.Config
+NuGet.props
+*.dgconfig.yaml
+!packages/*.nupkg
+
+# === IDE ===
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+.vs/
+*.swp
+*~
+
+# === AI / Agent Configuration ===
+# (User requested ignoring AI-related files)
+.agents/
+agents.md
+agents\ -\ copia.md
+prompts/
+codex-master-prompt.md
+
+# === OS ===
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# === Env / Secrets ===
+.env
+.env.*
+*.local
+*.credentials
+appsettings.*.json
+!appsettings.json
+!appsettings.Development.json
+
+# === Test results ===
+[Tt]est/[Rr]esults/
+[Tt]est/[Bb]uild/
+coverage/
+*.cobertura.xml
+*.coverage
+*.coveragexml
+
+# === Avalonia / UI ===
+[Aa]ssets/
+[Aa]ssets.*/
