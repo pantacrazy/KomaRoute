@@ -43,7 +43,7 @@ Source: "..\src\MangaReader.Presentation.Avalonia\bin\Release\net8.0\win-x64\pub
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "..\src\MangaReader.Presentation.Avalonia\Assets\app-icon.ico"
-Name: "{group}\{cm:UninstallProgram,{#MyAppName}"; Filename: "{uninstallexe}"
+Name: "{group}\{cm:UninstallProgram,{#MyAppName}}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "..\src\MangaReader.Presentation.Avalonia\Assets\app-icon.ico"; Tasks: desktopicon
 Name: "{userappdata}\Microsoft\Internet Explorer\Quick Launch\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: quicklaunchicon
 
