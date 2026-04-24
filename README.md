@@ -109,3 +109,59 @@ Una app Avalonia multiplataforma que:
 - tenga fullscreen y modos básicos de ajuste
 - recuerde progreso
 - deje una base clara para futuras rondas
+
+---
+
+## Build y Distribución
+
+### Requisitos
+- .NET 8.0 SDK
+- Windows 10/11 (para.pub)
+
+### Compilar Release
+```bash
+dotnet build src/MangaReader.Presentation.Avalonia/MangaReader.Presentation.Avalonia.csproj -c Release
+```
+
+El ejecutable se genera en:
+```
+src/MangaReader.Presentation.Avalonia/bin/Release/net8.0/MangaReader.exe
+```
+
+### Publicar (self-contained, no requiere .NET instalado)
+```bash
+dotnet publish src/MangaReader.Presentation.Avalonia/MangaReader.Presentation.Avalonia.csproj -c Release -r win-x64 --self-contained true -o src/MangaReader.Presentation.Avalonia/bin/Release/net8.0/win-x64/publish
+```
+
+El directorio de salida contiene:
+- `MangaReader.exe` - ejecutable principal
+- Dependencies runtime de .NET y Avalonia
+
+### Crear Instalador (Windows)
+
+1. **Descargar Inno Setup**: https://jrsoftware.org/isdl.php
+2. **Compilar el script**:
+   ```
+   iscc installer/MangaReader.iss
+   ```
+3. **Salida**: `installer-output/CDisplayRemastered-1.0.0-Setup.exe`
+
+### Cambiar Icono
+El icono se encuentra en:
+```
+src/MangaReader.Presentation.Avalonia/Assets/app-icon.ico
+src/MangaReader.Presentation.Avalonia/Assets/app-icon.png
+```
+
+Para cambiar el icono:
+1. Reemplazar `img/logo.png` con el nuevo logo (recomendado: 256x256 mínimo)
+2. Regenerar los iconos usando PowerShell:
+   ```powershell
+   Add-Type -AssemblyName System.Drawing
+   $png = [System.Drawing.Image]::FromFile("img\logo.png")
+   $icon = [System.Drawing.Icon]::FromHandle($png.GetHicon())
+   $iconStream = [System.IO.File]::Create("src\MangaReader.Presentation.Avalonia\Assets\app-icon.ico")
+   $icon.Save($iconStream)
+   $iconStream.Close()
+   ```
+3. Recompilar la aplicación

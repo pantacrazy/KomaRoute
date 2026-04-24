@@ -8,6 +8,7 @@
     Height="800"
     MinWidth="760"
     MinHeight="520"
+    Icon="/Assets/app-icon.ico"
     Background="#101014">
   <Window.KeyBindings>
     <KeyBinding Gesture="F11" Command="{Binding ToggleFullscreenCommand}" />
