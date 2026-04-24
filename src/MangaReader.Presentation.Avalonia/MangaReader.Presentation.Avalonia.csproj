@@ -15,10 +15,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <ApplicationIcon>Assets\app-icon.ico</ApplicationIcon>
-    <AssemblyName>MangaReader</AssemblyName>
+    <AssemblyName>KomaRoute</AssemblyName>
     <Version>1.0.0</Version>
-    <Product>CDisplay Remastered</Product>
-    <Company>CDisplay</Company>
+    <Product>KomaRoute</Product>
+    <Company>KomaRoute</Company>
     <Description>Manga and Comic Reader for Desktop</Description>
   </PropertyGroup>
   <ItemGroup>

@@ -1,14 +1,14 @@
-; CDisplay Remastered - Inno Setup Script
+; KomaRoute - Inno Setup Script
 ; Download Inno Setup: https://jrsoftware.org/isdl.php
 
-#define MyAppName "CDisplay Remastered"
+#define MyAppName "KomaRoute"
 #define MyAppVersion "1.0.0"
-#define MyAppPublisher "CDisplay"
-#define MyAppURL "https://github.com/cdisplay/cdisplay-remastered"
-#define MyAppExeName "MangaReader.exe"
+#define MyAppPublisher "KomaRoute"
+#define MyAppURL "https://github.com/komaroute/komaroute"
+#define MyAppExeName "KomaRoute.exe"
 
 [Setup]
-AppId={{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}
+AppId={{B2C3D4E5-F6A7-8901-BCDE-F12345678901}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
@@ -19,7 +19,7 @@ DefaultDirName={autopf}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 AllowNoIcons=yes
 OutputDir=..\installer-output
-OutputBaseFilename=CDisplayRemastered-{#MyAppVersion}-Setup
+OutputBaseFilename=KomaRoute-{#MyAppVersion}-Setup
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
@@ -48,13 +48,13 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilen
 Name: "{userappdata}\Microsoft\Internet Explorer\Quick Launch\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: quicklaunchicon
 
 [Registry]
-Root: HKCU; Subkey: "Software\Classes\.cbz"; ValueType: string; ValueName: ""; ValueData: "CDisplayRemastered.ComicBook"; Flags: uninsdeletevalue; Tasks: fileassoc
-Root: HKCU; Subkey: "Software\Classes\.cbr"; ValueType: string; ValueName: ""; ValueData: "CDisplayRemastered.ComicBook"; Flags: uninsdeletevalue; Tasks: fileassoc
+Root: HKCU; Subkey: "Software\Classes\.cbz"; ValueType: string; ValueName: ""; ValueData: "KomaRoute.ComicBook"; Flags: uninsdeletevalue; Tasks: fileassoc
+Root: HKCU; Subkey: "Software\Classes\.cbr"; ValueType: string; ValueName: ""; ValueData: "KomaRoute.ComicBook"; Flags: uninsdeletevalue; Tasks: fileassoc
 Root: HKCU; Subkey: "Software\Classes\.cbz"; ValueType: string; ValueName: "Content Type"; ValueData: "application/vnd.comicbook+zip"; Flags: uninsdeletevalue; Tasks: fileassoc
 Root: HKCU; Subkey: "Software\Classes\.cbr"; ValueType: string; ValueName: "Content Type"; ValueData: "application/x-cbz"; Flags: uninsdeletevalue; Tasks: fileassoc
-Root: HKCU; Subkey: "Software\Classes\CDisplayRemastered.ComicBook"; ValueType: string; ValueName: ""; ValueData: "Comic Book (CDisplay)"; Flags: uninsdeletekey; Tasks: fileassoc
-Root: HKCU; Subkey: "Software\Classes\CDisplayRemastered.ComicBook\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#MyAppExeName},0"; Tasks: fileassoc
-Root: HKCU; Subkey: "Software\Classes\CDisplayRemastered.ComicBook\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""; Tasks: fileassoc
+Root: HKCU; Subkey: "Software\Classes\KomaRoute.ComicBook"; ValueType: string; ValueName: ""; ValueData: "Comic Book (KomaRoute)"; Flags: uninsdeletekey; Tasks: fileassoc
+Root: HKCU; Subkey: "Software\Classes\KomaRoute.ComicBook\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#MyAppExeName},0"; Tasks: fileassoc
+Root: HKCU; Subkey: "Software\Classes\KomaRoute.ComicBook\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""; Tasks: fileassoc
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent

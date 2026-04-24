@@ -1,6 +1,6 @@
-# MangaReader
+# KomaRoute
 
-Lector de manga/cómics de escritorio, inspirado en la experiencia de rapidez y simplicidad de CDisplay, pero diseñado desde el inicio para ser **multiplataforma**, extensible y guiado por rondas de desarrollo bien delimitadas.
+Lector de manga/cómics de escritorio, diseñado para ser **multiplataforma**, extensible y guiado por rondas de desarrollo bien delimitadas.
 
 ## Estado actual
 El proyecto está en fase de definición y arranque técnico.
@@ -50,6 +50,7 @@ Construir una aplicación que permita abrir un cómic y empezar a leer casi de i
     MangaReader.Domain.Tests/
     MangaReader.Application.Tests/
     MangaReader.Infrastructure.Tests/
+    MangaReader.Presentation.Avalonia.Tests/
   assets/
   tools/
   .engram/
@@ -93,7 +94,7 @@ No incluye:
 Este repositorio asume:
 - uso de **Engram** para continuidad y contexto
 - uso de la skill **desktop-apps** para tareas de interfaz
-- uso opcional de la skill complementaria de arquitectura del lector
+- uso opcional de la skill complementaria del lector
 
 ## Documentación clave
 - `AGENTS.md`: reglas operativas para agentes
@@ -125,7 +126,7 @@ dotnet build src/MangaReader.Presentation.Avalonia/MangaReader.Presentation.Aval
 
 El ejecutable se genera en:
 ```
-src/MangaReader.Presentation.Avalonia/bin/Release/net8.0/MangaReader.exe
+src/MangaReader.Presentation.Avalonia/bin/Release/net8.0/KomaRoute.exe
 ```
 
 ### Publicar (self-contained, no requiere .NET instalado)
@@ -134,7 +135,7 @@ dotnet publish src/MangaReader.Presentation.Avalonia/MangaReader.Presentation.Av
 ```
 
 El directorio de salida contiene:
-- `MangaReader.exe` - ejecutable principal
+- `KomaRoute.exe` - ejecutable principal
 - Dependencies runtime de .NET y Avalonia
 
 ### Crear Instalador (Windows)
@@ -142,9 +143,9 @@ El directorio de salida contiene:
 1. **Descargar Inno Setup**: https://jrsoftware.org/isdl.php
 2. **Compilar el script**:
    ```
-   iscc installer/MangaReader.iss
+   iscc installer/KomaRoute.iss
    ```
-3. **Salida**: `installer-output/CDisplayRemastered-1.0.0-Setup.exe`
+3. **Salida**: `installer-output/KomaRoute-1.0.0-Setup.exe`
 
 ### Cambiar Icono
 El icono se encuentra en:

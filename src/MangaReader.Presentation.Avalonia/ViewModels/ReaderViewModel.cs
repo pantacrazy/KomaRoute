@@ -74,7 +74,7 @@ public sealed class ReaderViewModel : INotifyPropertyChanged
     private int? continuousWindowLoadCenterPageIndex;
     private CancellationTokenSource? activeLoadCancellation;
     private Bitmap? currentPageImage;
-    private string comicTitle = "MangaReader";
+    private string comicTitle = "KomaRoute";
     private int currentPageNumber;
     private string pageNumberInput = string.Empty;
     private int totalPages;
