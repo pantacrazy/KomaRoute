@@ -14,7 +14,6 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <ApplicationIcon>Assets\app-icon.ico</ApplicationIcon>
     <AssemblyName>KomaRoute</AssemblyName>
     <Version>1.0.0</Version>
     <Product>KomaRoute</Product>
@@ -22,7 +21,6 @@
     <Description>Manga and Comic Reader for Desktop</Description>
   </PropertyGroup>
   <ItemGroup>
-    <Resource Include="Assets\app-icon.ico" />
-    <Resource Include="Assets\app-icon.png" />
+    <AvaloniaResource Include="Assets\app-icon.ico" />
   </ItemGroup>
 </Project>
