@@ -15,10 +15,10 @@ public sealed partial class MainWindow : Window
     private readonly MainWindowPlacementService placementService;
     private int layoutUpdatedCount;
 
-    public MainWindow()
+    public MainWindow(WindowPlacement? startupPlacement)
     {
         var t0 = Program.ElapsedMs;
-        Console.WriteLine($"[{t0}ms] [MainWindow {instanceId}] Constructor START, Bounds: {Bounds}");
+        Console.WriteLine($"[{t0}ms] [MainWindow {instanceId}] Constructor START, startupPlacement: {startupPlacement?.IsMaximized ?? false}, Bounds: {Bounds}");
 
         InitializeComponent();
         var t1 = Program.ElapsedMs;
@@ -34,13 +34,41 @@ public sealed partial class MainWindow : Window
             settingsStore,
             new MangaReader.Application.UseCases.Settings.SaveReaderSettingsUseCase(settingsStore));
 
-        // Apply window placement BEFORE window is visible
-        // This must happen after InitializeComponent() but before window shows
+        // Apply startup placement IMMEDIATELY after InitializeComponent
+        // CRITICAL: If maximized, set WindowState BEFORE anything else to avoid visual jump
         var t3 = Program.ElapsedMs;
-        Console.WriteLine($"[{t3}ms] [MainWindow {instanceId}] ApplyInitialPlacement START");
-        placementService.ApplyInitialPlacement();
+        Console.WriteLine($"[{t3}ms] [MainWindow {instanceId}] Applying startup placement START");
+
+        if (startupPlacement?.IsMaximized == true)
+        {
+            // MAXIMIZED: Set WindowState immediately, do NOT set Width/Height/Position
+            Console.WriteLine($"[{Program.ElapsedMs}ms] [MainWindow {instanceId}] Applying MAXIMIZED state EARLY");
+            WindowState = WindowState.Maximized;
+            Console.WriteLine($"[{Program.ElapsedMs}ms] [MainWindow {instanceId}] WindowState set to Maximized: {WindowState}");
+        }
+        else
+        {
+            // NORMAL: Apply size and position
+            var width = startupPlacement?.Width ?? 1200;
+            var height = startupPlacement?.Height ?? 800;
+            Width = width;
+            Height = height;
+            Console.WriteLine($"[{Program.ElapsedMs}ms] [MainWindow {instanceId}] Applied normal size: {width}x{height}");
+
+            if (startupPlacement?.PositionX != null && startupPlacement?.PositionY != null)
+            {
+                Position = new PixelPoint((int)Math.Round(startupPlacement.PositionX.Value), (int)Math.Round(startupPlacement.PositionY.Value));
+                Console.WriteLine($"[{Program.ElapsedMs}ms] [MainWindow {instanceId}] Applied position: {Position}");
+            }
+            else
+            {
+                WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                Console.WriteLine($"[{Program.ElapsedMs}ms] [MainWindow {instanceId}] Using CenterScreen (no saved position)");
+            }
+        }
+
         var t4 = Program.ElapsedMs;
-        Console.WriteLine($"[{t4}ms] [MainWindow {instanceId}] ApplyInitialPlacement END, Width={Width}, Height={Height}, Pos={Position}, State={WindowState}");
+        Console.WriteLine($"[{t4}ms] [MainWindow {instanceId}] Applying startup placement END, Width={Width}, Height={Height}, Pos={Position}, State={WindowState}");
 
         // Log post-placement values
         var t5 = Program.ElapsedMs;

@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using MangaReader.Application.Models;
+using MangaReader.Infrastructure.Persistence;
 using MangaReader.Presentation.Avalonia.Services;
 using MangaReader.Presentation.Avalonia.ViewModels;
 
@@ -25,7 +26,13 @@ public sealed partial class App : global::Avalonia.Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            var mainWindow = new MainWindow();
+            // Read placement BEFORE creating MainWindow to avoid visual jump
+            var settingsStore = new JsonReaderSettingsStore();
+            var startupPlacement = settingsStore.GetWindowPlacementSync();
+            Console.WriteLine($"[{Program.ElapsedMs}ms] [App] Read startupPlacement: {startupPlacement?.IsMaximized ?? false}, Size={startupPlacement?.Width}x{startupPlacement?.Height}");
+
+            var mainWindow = new MainWindow(startupPlacement);
+            Console.WriteLine($"[{Program.ElapsedMs}ms] [App] MainWindow created with startupPlacement");
             desktop.MainWindow = mainWindow;
 
             // Process pending file path from command line
