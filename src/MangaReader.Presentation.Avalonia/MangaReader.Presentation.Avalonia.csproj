@@ -14,6 +14,7 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <ApplicationIcon>Assets\app-icon.ico</ApplicationIcon>
     <AssemblyName>KomaRoute</AssemblyName>
     <Version>1.0.0</Version>
     <Product>KomaRoute</Product>

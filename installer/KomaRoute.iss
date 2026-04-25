@@ -35,26 +35,45 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
-Name: "quicklaunchicon"; Description: "{cm:CreateQuickLaunchIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked; OnlyBelowVersion: 6.1; Check: not IsAdminInstallMode
-Name: "fileassoc"; Description: "Associate with CBZ/CBR comic files"; GroupDescription: "File associations:"
 
 [Files]
 Source: "..\src\MangaReader.Presentation.Avalonia\bin\Release\net8.0\win-x64\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "..\src\MangaReader.Presentation.Avalonia\Assets\app-icon.ico"
+Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\Assets\app-icon.ico"
 Name: "{group}\{cm:UninstallProgram,{#MyAppName}}"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "..\src\MangaReader.Presentation.Avalonia\Assets\app-icon.ico"; Tasks: desktopicon
-Name: "{userappdata}\Microsoft\Internet Explorer\Quick Launch\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: quicklaunchicon
+Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\Assets\app-icon.ico"; Tasks: desktopicon
 
 [Registry]
-Root: HKCU; Subkey: "Software\Classes\.cbz"; ValueType: string; ValueName: ""; ValueData: "KomaRoute.ComicBook"; Flags: uninsdeletevalue; Tasks: fileassoc
-Root: HKCU; Subkey: "Software\Classes\.cbr"; ValueType: string; ValueName: ""; ValueData: "KomaRoute.ComicBook"; Flags: uninsdeletevalue; Tasks: fileassoc
-Root: HKCU; Subkey: "Software\Classes\.cbz"; ValueType: string; ValueName: "Content Type"; ValueData: "application/vnd.comicbook+zip"; Flags: uninsdeletevalue; Tasks: fileassoc
-Root: HKCU; Subkey: "Software\Classes\.cbr"; ValueType: string; ValueName: "Content Type"; ValueData: "application/x-cbz"; Flags: uninsdeletevalue; Tasks: fileassoc
-Root: HKCU; Subkey: "Software\Classes\KomaRoute.ComicBook"; ValueType: string; ValueName: ""; ValueData: "Comic Book (KomaRoute)"; Flags: uninsdeletekey; Tasks: fileassoc
-Root: HKCU; Subkey: "Software\Classes\KomaRoute.ComicBook\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#MyAppExeName},0"; Tasks: fileassoc
-Root: HKCU; Subkey: "Software\Classes\KomaRoute.ComicBook\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""; Tasks: fileassoc
+; CBZ files
+Root: HKCU; Subkey: "Software\Classes\.cbz"; ValueType: string; ValueName: ""; ValueData: "KomaRoute.cbz"; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\KomaRoute.cbz"; ValueType: string; ValueName: ""; ValueData: "KomaRoute Comic Archive"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\KomaRoute.cbz\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\Assets\app-icon.ico,0"
+Root: HKCU; Subkey: "Software\Classes\KomaRoute.cbz\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""
+
+; CBR files
+Root: HKCU; Subkey: "Software\Classes\.cbr"; ValueType: string; ValueName: ""; ValueData: "KomaRoute.cbr"; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\KomaRoute.cbr"; ValueType: string; ValueName: ""; ValueData: "KomaRoute Comic Archive (RAR)"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\KomaRoute.cbr\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\Assets\app-icon.ico,0"
+Root: HKCU; Subkey: "Software\Classes\KomaRoute.cbr\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""
+
+; ZIP files (generic)
+Root: HKCU; Subkey: "Software\Classes\.zip"; ValueType: string; ValueName: ""; ValueData: "KomaRoute.zip"; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\KomaRoute.zip"; ValueType: string; ValueName: ""; ValueData: "KomaRoute ZIP Archive"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\KomaRoute.zip\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\Assets\app-icon.ico,0"
+Root: HKCU; Subkey: "Software\Classes\KomaRoute.zip\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""
+
+; RAR files
+Root: HKCU; Subkey: "Software\Classes\.rar"; ValueType: string; ValueName: ""; ValueData: "KomaRoute.rar"; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\KomaRoute.rar"; ValueType: string; ValueName: ""; ValueData: "KomaRoute RAR Archive"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\KomaRoute.rar\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\Assets\app-icon.ico,0"
+Root: HKCU; Subkey: "Software\Classes\KomaRoute.rar\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""
+
+; 7z files
+Root: HKCU; Subkey: "Software\Classes\.7z"; ValueType: string; ValueName: ""; ValueData: "KomaRoute.7z"; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\KomaRoute.7z"; ValueType: string; ValueName: ""; ValueData: "KomaRoute 7z Archive"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\KomaRoute.7z\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\Assets\app-icon.ico,0"
+Root: HKCU; Subkey: "Software\Classes\KomaRoute.7z\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
