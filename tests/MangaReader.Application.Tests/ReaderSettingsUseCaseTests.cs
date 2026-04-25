@@ -84,6 +84,7 @@ public sealed class ReaderSettingsUseCaseTests
     private sealed class InMemoryReaderSettingsStore : IReaderSettingsStore
     {
         private ReaderSettings settings;
+        private WindowPlacement? windowPlacement;
 
         public InMemoryReaderSettingsStore()
             : this(ReaderSettings.Default)
@@ -104,6 +105,17 @@ public sealed class ReaderSettingsUseCaseTests
         {
             this.settings = settings;
             return Task.CompletedTask;
+        }
+
+        public Task SaveWindowPlacementAsync(WindowPlacement placement, CancellationToken cancellationToken)
+        {
+            windowPlacement = placement;
+            return Task.CompletedTask;
+        }
+
+        public WindowPlacement? GetWindowPlacementSync()
+        {
+            return windowPlacement;
         }
     }
 }

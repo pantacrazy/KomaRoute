@@ -3,6 +3,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
+using MangaReader.Application.Models;
 using MangaReader.Infrastructure.Persistence;
 using MangaReader.Presentation.Avalonia.Services;
 using MangaReader.Presentation.Avalonia.ViewModels;

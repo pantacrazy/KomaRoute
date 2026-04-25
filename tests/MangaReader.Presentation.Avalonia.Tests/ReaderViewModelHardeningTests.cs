@@ -508,6 +508,7 @@ public sealed class ReaderViewModelHardeningTests
     private sealed class InMemoryReaderSettingsStore : IReaderSettingsStore
     {
         private ReaderSettings settings = ReaderSettings.Default;
+        private WindowPlacement? windowPlacement;
 
         public Task<ReaderSettings> GetAsync(CancellationToken cancellationToken) => Task.FromResult(settings);
 
@@ -515,6 +516,17 @@ public sealed class ReaderViewModelHardeningTests
         {
             this.settings = settings;
             return Task.CompletedTask;
+        }
+
+        public Task SaveWindowPlacementAsync(WindowPlacement placement, CancellationToken cancellationToken)
+        {
+            windowPlacement = placement;
+            return Task.CompletedTask;
+        }
+
+        public WindowPlacement? GetWindowPlacementSync()
+        {
+            return windowPlacement;
         }
     }
 
