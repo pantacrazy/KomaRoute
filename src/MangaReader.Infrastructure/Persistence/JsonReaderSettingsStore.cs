@@ -79,6 +79,76 @@ public sealed class JsonReaderSettingsStore : IReaderSettingsStore
         }
     }
 
+    public WindowPlacement? GetWindowPlacementSync()
+    {
+        if (!File.Exists(filePath))
+        {
+            return null;
+        }
+
+        try
+        {
+            var json = File.ReadAllText(filePath);
+            using var document = JsonDocument.Parse(json);
+            var root = document.RootElement;
+
+            if (root.TryGetProperty("WindowPlacement", out var placementElement))
+            {
+                return new WindowPlacement(
+                    placementElement.TryGetProperty("Width", out var width) ? width.GetDouble() : WindowPlacement.DefaultWidth,
+                    placementElement.TryGetProperty("Height", out var height) ? height.GetDouble() : WindowPlacement.DefaultHeight,
+                    placementElement.TryGetProperty("PositionX", out var posX) && posX.ValueKind == JsonValueKind.Number ? posX.GetDouble() : null,
+                    placementElement.TryGetProperty("PositionY", out var posY) && posY.ValueKind == JsonValueKind.Number ? posY.GetDouble() : null,
+                    placementElement.TryGetProperty("IsMaximized", out var isMax) && isMax.GetBoolean());
+            }
+        }
+        catch
+        {
+            // Silently return null on any error
+        }
+
+        return null;
+    }
+
+    public async Task SaveWindowPlacementAsync(WindowPlacement placement, CancellationToken cancellationToken)
+    {
+        await gate.WaitAsync(cancellationToken);
+
+        try
+        {
+            ReaderSettingsDocument? document;
+
+            if (File.Exists(filePath))
+            {
+                try
+                {
+                    var json = await File.ReadAllTextAsync(filePath, cancellationToken);
+                    document = JsonSerializer.Deserialize<ReaderSettingsDocument>(json, JsonOptions);
+                }
+                catch
+                {
+                    document = null;
+                }
+            }
+            else
+            {
+                document = null;
+            }
+
+            document ??= new ReaderSettingsDocument();
+            document.WindowPlacement = WindowPlacementDocument.From(placement);
+
+            await AtomicJsonFile.WriteAsync(
+                filePath,
+                (stream, token) => JsonSerializer.SerializeAsync(stream, document!, JsonOptions, token),
+                cancellationToken);
+        }
+        finally
+        {
+            gate.Release();
+        }
+    }
+
     private sealed class ReaderSettingsDocument
     {
         public ComicSourceDocument? LastOpenedSource { get; set; }

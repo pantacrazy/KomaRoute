@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using MangaReader.Application.Abstractions;
 using MangaReader.Application.Models;
 using MangaReader.Application.UseCases.Settings;
 
@@ -8,33 +9,44 @@ namespace MangaReader.Presentation.Avalonia.Services;
 public sealed class MainWindowPlacementService
 {
     private readonly Window window;
-    private readonly GetReaderSettingsUseCase getReaderSettingsUseCase;
-    private readonly SaveWindowPlacementUseCase saveWindowPlacementUseCase;
+    private readonly IReaderSettingsStore settingsStore;
+    private readonly SaveReaderSettingsUseCase? saveUseCase;
     private WindowPlacement? lastNormalPlacement;
 
     public MainWindowPlacementService(
         Window window,
-        GetReaderSettingsUseCase getReaderSettingsUseCase,
-        SaveWindowPlacementUseCase saveWindowPlacementUseCase)
+        IReaderSettingsStore settingsStore,
+        SaveReaderSettingsUseCase? saveUseCase = null)
     {
         this.window = window;
-        this.getReaderSettingsUseCase = getReaderSettingsUseCase;
-        this.saveWindowPlacementUseCase = saveWindowPlacementUseCase;
+        this.settingsStore = settingsStore;
+        this.saveUseCase = saveUseCase;
 
-        window.Opened += OnOpened;
+        // Only attach event handlers, do NOT apply placement here
         window.PositionChanged += OnPositionChanged;
         window.Resized += OnResized;
         window.PropertyChanged += OnWindowPropertyChanged;
         window.Closed += OnClosed;
-    }
+}
 
-    private async void OnOpened(object? sender, EventArgs e)
+    /// <summary>
+    /// Applies window placement BEFORE the window is visible.
+    /// This must be called in the MainWindow constructor, after InitializeComponent().
+    /// </summary>
+    public void ApplyInitialPlacement()
     {
         try
         {
-            var settings = await getReaderSettingsUseCase.ExecuteAsync(CancellationToken.None);
-            Apply(settings.WindowPlacement);
-            RememberNormalPlacement();
+            var placement = settingsStore.GetWindowPlacementSync();
+            if (placement is null)
+            {
+                // No saved placement: use defaults
+                window.Width = WindowPlacement.DefaultWidth;
+                window.Height = WindowPlacement.DefaultHeight;
+                return;
+            }
+
+            Apply(placement, isInitial: true);
         }
         catch
         {
@@ -42,12 +54,56 @@ public sealed class MainWindowPlacementService
         }
     }
 
+    private void Apply(WindowPlacement placement, bool isInitial)
+    {
+        var safePlacement = ClampToVisibleArea(placement);
+
+        if (safePlacement.IsMaximized)
+        {
+            // For maximized: ONLY set WindowState
+            // Do NOT set Width/Height - let Windows calculate fullscreen size
+            // This avoids the visual "jump" from XAML size to maximized size
+            if (!isInitial)
+            {
+                window.Width = safePlacement.Width;
+                window.Height = safePlacement.Height;
+            }
+            window.WindowState = WindowState.Maximized;
+        }
+        else
+        {
+            // For normal: apply size
+            // Use saved size or defaults if invalid
+            var width = double.IsFinite(safePlacement.Width) && safePlacement.Width >= WindowPlacement.MinimumWidth
+                ? safePlacement.Width
+                : WindowPlacement.DefaultWidth;
+            var height = double.IsFinite(safePlacement.Height) && safePlacement.Height >= WindowPlacement.MinimumHeight
+                ? safePlacement.Height
+                : WindowPlacement.DefaultHeight;
+
+            window.Width = width;
+            window.Height = height;
+
+            if (safePlacement.PositionX is not null && safePlacement.PositionY is not null)
+            {
+                window.Position = new PixelPoint(
+                    (int)Math.Round(safePlacement.PositionX.Value),
+                    (int)Math.Round(safePlacement.PositionY.Value));
+            }
+        }
+    }
+
     private void OnClosed(object? sender, EventArgs e)
     {
+        if (saveUseCase is null)
+        {
+            return;
+        }
+
         try
         {
             var placement = Capture();
-            Task.Run(() => saveWindowPlacementUseCase.ExecuteAsync(placement, CancellationToken.None))
+            Task.Run(() => saveUseCase.ExecuteAsync(placement, CancellationToken.None))
                 .GetAwaiter()
                 .GetResult();
         }
@@ -74,30 +130,6 @@ public sealed class MainWindowPlacementService
             || e.Property == Window.HeightProperty)
         {
             RememberNormalPlacement();
-        }
-    }
-
-    private void Apply(WindowPlacement? placement)
-    {
-        if (placement is null)
-        {
-            return;
-        }
-
-        var safePlacement = ClampToVisibleArea(placement);
-        window.Width = safePlacement.Width;
-        window.Height = safePlacement.Height;
-
-        if (safePlacement.PositionX is not null && safePlacement.PositionY is not null)
-        {
-            window.Position = new PixelPoint(
-                (int)Math.Round(safePlacement.PositionX.Value),
-                (int)Math.Round(safePlacement.PositionY.Value));
-        }
-
-        if (safePlacement.IsMaximized)
-        {
-            window.WindowState = WindowState.Maximized;
         }
     }
 

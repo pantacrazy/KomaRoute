@@ -7,4 +7,8 @@ public interface IReaderSettingsStore
     Task<ReaderSettings> GetAsync(CancellationToken cancellationToken);
 
     Task SaveAsync(ReaderSettings settings, CancellationToken cancellationToken);
+
+    Task SaveWindowPlacementAsync(WindowPlacement placement, CancellationToken cancellationToken);
+
+    WindowPlacement? GetWindowPlacementSync();
 }
