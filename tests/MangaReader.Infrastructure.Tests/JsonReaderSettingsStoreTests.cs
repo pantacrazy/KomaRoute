@@ -132,6 +132,91 @@ public sealed class JsonReaderSettingsStoreTests : IDisposable
         Assert.Equal("Ok", settings.RecentComics[0].DisplayName);
     }
 
+    [Fact]
+    public async Task SaveWindowPlacementAsync_WhenNormal_RestoresNormalBoundsAndState()
+    {
+        var filePath = Path.Combine(tempRoot, JsonReaderSettingsStore.DefaultFileName);
+        var store = new JsonReaderSettingsStore(filePath);
+        var placement = new WindowPlacement(
+            width: 1320,
+            height: 740,
+            positionX: 64,
+            positionY: 48,
+            isMaximized: false);
+
+        await store.SaveWindowPlacementAsync(placement, CancellationToken.None);
+
+        var restored = await store.GetAsync(CancellationToken.None);
+        var startupPlacement = store.GetWindowPlacementSync();
+
+        Assert.NotNull(restored.WindowPlacement);
+        Assert.Equal(1320, restored.WindowPlacement.Width);
+        Assert.Equal(740, restored.WindowPlacement.Height);
+        Assert.Equal(64, restored.WindowPlacement.PositionX);
+        Assert.Equal(48, restored.WindowPlacement.PositionY);
+        Assert.False(restored.WindowPlacement.IsMaximized);
+        Assert.NotNull(startupPlacement);
+        Assert.Equal(restored.WindowPlacement.Width, startupPlacement.Width);
+        Assert.Equal(restored.WindowPlacement.Height, startupPlacement.Height);
+        Assert.Equal(restored.WindowPlacement.PositionX, startupPlacement.PositionX);
+        Assert.Equal(restored.WindowPlacement.PositionY, startupPlacement.PositionY);
+        Assert.Equal(restored.WindowPlacement.IsMaximized, startupPlacement.IsMaximized);
+    }
+
+    [Fact]
+    public async Task SaveWindowPlacementAsync_WhenMaximized_PreservesProvidedNormalBounds()
+    {
+        var filePath = Path.Combine(tempRoot, JsonReaderSettingsStore.DefaultFileName);
+        var store = new JsonReaderSettingsStore(filePath);
+        var placement = new WindowPlacement(
+            width: 1440,
+            height: 860,
+            positionX: 220,
+            positionY: 140,
+            isMaximized: true);
+
+        await store.SaveWindowPlacementAsync(placement, CancellationToken.None);
+
+        var restored = await store.GetAsync(CancellationToken.None);
+
+        Assert.NotNull(restored.WindowPlacement);
+        Assert.Equal(1440, restored.WindowPlacement.Width);
+        Assert.Equal(860, restored.WindowPlacement.Height);
+        Assert.Equal(220, restored.WindowPlacement.PositionX);
+        Assert.Equal(140, restored.WindowPlacement.PositionY);
+        Assert.True(restored.WindowPlacement.IsMaximized);
+    }
+
+    [Fact]
+    public async Task GetWindowPlacementSync_WhenBoundsAreInvalid_ReturnsDefaultNormalBounds()
+    {
+        var filePath = Path.Combine(tempRoot, JsonReaderSettingsStore.DefaultFileName);
+        await File.WriteAllTextAsync(
+            filePath,
+            """
+            {
+              "WindowPlacement": {
+                "Width": 1,
+                "Height": -100,
+                "PositionX": null,
+                "PositionY": null,
+                "IsMaximized": true
+              }
+            }
+            """,
+            CancellationToken.None);
+        var store = new JsonReaderSettingsStore(filePath);
+
+        var placement = store.GetWindowPlacementSync();
+
+        Assert.NotNull(placement);
+        Assert.Equal(WindowPlacement.DefaultWidth, placement.Width);
+        Assert.Equal(WindowPlacement.DefaultHeight, placement.Height);
+        Assert.Null(placement.PositionX);
+        Assert.Null(placement.PositionY);
+        Assert.True(placement.IsMaximized);
+    }
+
     public void Dispose()
     {
         if (Directory.Exists(tempRoot))

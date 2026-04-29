@@ -9,6 +9,23 @@ namespace MangaReader.Application.Tests;
 public sealed class ReaderSettingsUseCaseTests
 {
     [Fact]
+    public void WindowPlacement_NormalAliasesRepresentSavedNormalBounds()
+    {
+        var placement = new WindowPlacement(
+            width: 1280,
+            height: 720,
+            positionX: 32,
+            positionY: 64,
+            isMaximized: true);
+
+        Assert.Equal(placement.Width, placement.NormalWidth);
+        Assert.Equal(placement.Height, placement.NormalHeight);
+        Assert.Equal(placement.PositionX, placement.NormalX);
+        Assert.Equal(placement.PositionY, placement.NormalY);
+        Assert.True(placement.IsMaximized);
+    }
+
+    [Fact]
     public async Task RecordOpenedComic_AddsLastOpenedSourceAndRecent()
     {
         var store = new InMemoryReaderSettingsStore();

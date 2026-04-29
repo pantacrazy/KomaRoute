@@ -57,6 +57,7 @@ NuGet.props
 # === AI / Agent Configuration ===
 # (User requested ignoring AI-related files)
 .agents/
+engram_db/
 agents.md
 agents\ -\ copia.md
 prompts/

@@ -2,7 +2,6 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
-using System.Diagnostics;
 using Avalonia.Media.Imaging;
 using MangaReader.Application.Models;
 using MangaReader.Application.UseCases;
@@ -27,8 +26,6 @@ public sealed class ReaderViewModel : INotifyPropertyChanged
     private const int MinimumScrollSpeedPercentage = 25;
     private const int MaximumScrollSpeedPercentage = 300;
     private const double SinglePageKeyboardScrollBaseStep = 120;
-
-    private readonly Guid instanceId = Guid.NewGuid();
 
     private readonly IFilePickerService filePickerService;
     private readonly IFullscreenService fullscreenService;
@@ -99,7 +96,7 @@ public sealed class ReaderViewModel : INotifyPropertyChanged
     private double loadingProgress;
     private bool isLoadingIndeterminate = true;
 
-public ReaderViewModel(
+    public ReaderViewModel(
         IFilePickerService filePickerService,
         IFullscreenService fullscreenService,
         IApplicationExitService applicationExitService,
@@ -115,9 +112,6 @@ public ReaderViewModel(
         int continuousWindowRadius = DefaultContinuousWindowRadius,
         bool initializeOnConstruction = true)
     {
-        var t0 = Program.ElapsedMs;
-        Console.WriteLine($"[{t0}ms] [ViewModel {instanceId}] Constructor START");
-
         this.filePickerService = filePickerService;
         this.fullscreenService = fullscreenService;
         this.applicationExitService = applicationExitService;
@@ -171,9 +165,6 @@ public ReaderViewModel(
         scrollSpeed125Command = new AsyncRelayCommand(() => ChangeScrollSpeedAsync(125), () => !IsBusy);
         scrollSpeed150Command = new AsyncRelayCommand(() => ChangeScrollSpeedAsync(150), () => !IsBusy);
         scrollSpeed200Command = new AsyncRelayCommand(() => ChangeScrollSpeedAsync(200), () => !IsBusy);
-
-        var t1 = Program.ElapsedMs;
-        Console.WriteLine($"[{t1}ms] [ViewModel {instanceId}] Constructor END, initializeOnConstruction={initializeOnConstruction}");
 
         if (initializeOnConstruction)
         {
@@ -627,22 +618,15 @@ public ReaderViewModel(
         RecalculateCurrentZoomedWidth();
     }
 
-private async Task InitializeAsync()
+    private async Task InitializeAsync()
     {
-        var t0 = Program.ElapsedMs;
-        Console.WriteLine($"[{t0}ms] [ViewModel {instanceId}] InitializeAsync START");
-
         try
         {
             currentSettings = await getReaderSettingsUseCase.ExecuteAsync(CancellationToken.None);
             ApplySettings(currentSettings);
-            var t1 = Program.ElapsedMs;
-            Console.WriteLine($"[{t1}ms] [ViewModel {instanceId}] InitializeAsync END");
         }
         catch (Exception exception)
         {
-            var t1 = Program.ElapsedMs;
-            Console.WriteLine($"[{t1}ms] [ViewModel {instanceId}] InitializeAsync ERROR: {exception.Message}");
             ErrorMessage = $"No se pudieron cargar las preferencias: {exception.Message}";
         }
     }

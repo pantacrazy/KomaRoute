@@ -26,13 +26,12 @@ public sealed partial class App : global::Avalonia.Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            // Read placement BEFORE creating MainWindow to avoid visual jump
             var settingsStore = new JsonReaderSettingsStore();
             var startupPlacement = settingsStore.GetWindowPlacementSync();
-            Console.WriteLine($"[{Program.ElapsedMs}ms] [App] Read startupPlacement: {startupPlacement?.IsMaximized ?? false}, Size={startupPlacement?.Width}x{startupPlacement?.Height}");
-
+            LogPlacement(
+                $"startup settingsPath='{settingsStore.FilePath}', placement={FormatPlacement(startupPlacement)}");
             var mainWindow = new MainWindow(startupPlacement);
-            Console.WriteLine($"[{Program.ElapsedMs}ms] [App] MainWindow created with startupPlacement");
+
             desktop.MainWindow = mainWindow;
 
             // Process pending file path from command line
@@ -76,5 +75,17 @@ public sealed partial class App : global::Avalonia.Application
         }
 
         base.OnFrameworkInitializationCompleted();
+    }
+
+    private static string FormatPlacement(WindowPlacement? placement)
+    {
+        return placement is null
+            ? "<null>"
+            : $"Width={placement.Width}, Height={placement.Height}, X={placement.PositionX}, Y={placement.PositionY}, Maximized={placement.IsMaximized}";
+    }
+
+    private static void LogPlacement(string message)
+    {
+        PlacementDebugLog.Write("App", message);
     }
 }

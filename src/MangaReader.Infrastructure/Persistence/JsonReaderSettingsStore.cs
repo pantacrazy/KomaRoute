@@ -28,6 +28,8 @@ public sealed class JsonReaderSettingsStore : IReaderSettingsStore
         gate = AtomicJsonFile.GetGate(filePath);
     }
 
+    public string FilePath => filePath;
+
     public async Task<ReaderSettings> GetAsync(CancellationToken cancellationToken)
     {
         await gate.WaitAsync(cancellationToken);

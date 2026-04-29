@@ -43,14 +43,7 @@ internal static class AtomicJsonFile
                 await stream.FlushAsync(cancellationToken);
             }
 
-            if (File.Exists(filePath))
-            {
-                File.Replace(tempFilePath, filePath, destinationBackupFileName: null);
-            }
-            else
-            {
-                File.Move(tempFilePath, filePath);
-            }
+            await ReplaceOrMoveWithRetryAsync(tempFilePath, filePath, cancellationToken);
         }
         finally
         {
@@ -65,6 +58,47 @@ internal static class AtomicJsonFile
                     // Do not mask the original write/replace failure with a best-effort temp cleanup failure.
                 }
             }
+        }
+    }
+
+    private static async Task ReplaceOrMoveWithRetryAsync(
+        string tempFilePath,
+        string filePath,
+        CancellationToken cancellationToken)
+    {
+        const int MaxAttempts = 5;
+
+        for (var attempt = 1; attempt <= MaxAttempts; attempt++)
+        {
+            try
+            {
+                ReplaceOrMove(tempFilePath, filePath);
+
+                return;
+            }
+            catch (Exception exception) when (attempt < MaxAttempts
+                && exception is IOException or UnauthorizedAccessException)
+            {
+                await Task.Delay(TimeSpan.FromMilliseconds(25 * attempt), cancellationToken);
+            }
+        }
+    }
+
+    private static void ReplaceOrMove(string tempFilePath, string filePath)
+    {
+        if (!File.Exists(filePath))
+        {
+            File.Move(tempFilePath, filePath);
+            return;
+        }
+
+        try
+        {
+            File.Replace(tempFilePath, filePath, destinationBackupFileName: null);
+        }
+        catch (UnauthorizedAccessException)
+        {
+            File.Move(tempFilePath, filePath, overwrite: true);
         }
     }
 }

@@ -31,6 +31,14 @@ public sealed class WindowPlacement
 
     public bool IsMaximized { get; }
 
+    public double NormalWidth => Width;
+
+    public double NormalHeight => Height;
+
+    public double? NormalX => PositionX;
+
+    public double? NormalY => PositionY;
+
     private static double NormalizeDimension(double value, double fallback, double minimum)
     {
         return double.IsFinite(value) && value >= minimum

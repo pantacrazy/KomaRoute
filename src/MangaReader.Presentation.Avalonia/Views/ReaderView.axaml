@@ -36,7 +36,7 @@
       <MenuItem Header="_Tamaño de pantalla">
         <MenuItem Header="Ajustar a pantalla" Command="{Binding FitToScreenCommand}" />
         <MenuItem Header="Ajustar a ancho" Command="{Binding FitToWidthCommand}" />
-        <MenuItem Header="Tama?o real" Command="{Binding ActualSizeCommand}" />
+        <MenuItem Header="Tamaño real" Command="{Binding ActualSizeCommand}" />
         <Separator />
         <MenuItem Header="80%" Command="{Binding Zoom80Command}" />
         <MenuItem Header="100%" Command="{Binding Zoom100Command}" />
