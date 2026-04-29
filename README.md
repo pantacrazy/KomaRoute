@@ -1,168 +1,227 @@
 # KomaRoute
 
-Lector de manga/cómics de escritorio, diseñado para ser **multiplataforma**, extensible y guiado por rondas de desarrollo bien delimitadas.
+KomaRoute es una aplicación de escritorio para leer manga, cómics y archivos de imágenes locales. Está construida con **C#**, **.NET 8** y **Avalonia**, con una interfaz simple enfocada en abrir contenido rápido y leer sin distracciones.
 
-## Estado actual
-El proyecto está en fase de definición y arranque técnico.
+## Funcionalidades principales
 
-La **Ronda 1** se centra en construir el núcleo del lector:
-- apertura rápida de contenido local
-- navegación fluida
-- experiencia de lectura limpia
-- persistencia local básica
-- arquitectura preparada para crecer
+- Abrir archivos **CBZ**.
+- Abrir carpetas con imágenes.
+- Navegar entre páginas con controles de siguiente/anterior.
+- Modo de lectura de **página única**.
+- Modo **continuo vertical**.
+- Ajuste de página a pantalla.
+- Ajuste de página a ancho.
+- Tamaño real.
+- Zoom manual: 80%, 100%, 125%, 150% y 200%.
+- Pantalla completa.
+- Velocidad configurable de desplazamiento en modo continuo.
+- Persistencia local de preferencias del lector.
+- Recordatorio del último archivo abierto y cómics recientes.
+- Restauración de tamaño, posición y estado de la ventana.
+- Asociación opcional de archivos desde el instalador para formatos de archivo comunes.
 
-## Objetivo de producto
-Construir una aplicación que permita abrir un cómic y empezar a leer casi de inmediato, con la menor fricción posible y sin ruido innecesario en la interfaz.
+## Formatos soportados en esta versión
 
-## Principios del proyecto
-- rapidez percibida
-- simplicidad de uso
-- separación clara entre lógica y UI
-- base técnica mantenible
-- compatibilidad multiplataforma
-- crecimiento por rondas, no por acumulación caótica de features
+La versión 1.0.0 está enfocada en lectura local.
 
-## Stack decidido
-- **Lenguaje:** C#
-- **UI:** Avalonia
-- **Arquitectura:** capas + MVVM
-- **Persistencia inicial:** JSON o SQLite según necesidad real
-- **Testing:** unit tests en Domain y Application como mínimo
+Soportado:
 
-## Estructura prevista
+- `.cbz`
+- carpetas con imágenes
+- imágenes comunes dentro de carpetas o archivos compatibles
+
+El instalador también registra asociaciones para extensiones como `.cbz`, `.cbr`, `.zip`, `.rar` y `.7z`, pero el soporte funcional principal de esta primera versión está centrado en carpetas e imágenes/CBZ.
+
+## Instalación en Windows
+
+### Opción recomendada: instalador
+
+1. Ejecuta el instalador:
+
+   ```text
+   KomaRoute-1.0.0-Setup.exe
+   ```
+
+2. Sigue los pasos del asistente.
+3. Opcionalmente marca la opción para crear acceso directo en el escritorio.
+4. Al finalizar, puedes abrir KomaRoute desde el menú inicio o desde el acceso directo.
+
+El instalador se genera localmente en:
+
 ```text
-/
-  AGENTS.md
-  README.md
-  docs/
-    vision.md
-    roadmap.md
-    ronda-1.md
-    architecture.md
-    decisions/
-  src/
-    MangaReader.Domain/
-    MangaReader.Application/
-    MangaReader.Infrastructure/
-    MangaReader.Presentation.Avalonia/
-  tests/
-    MangaReader.Domain.Tests/
-    MangaReader.Application.Tests/
-    MangaReader.Infrastructure.Tests/
-    MangaReader.Presentation.Avalonia.Tests/
-  assets/
-  tools/
-  .engram/
+installer-output/KomaRoute-1.0.0-Setup.exe
 ```
 
-## Alcance de la Ronda 1
-Incluye:
-- abrir carpetas con imágenes
-- abrir archivos CBZ
-- enumerar páginas correctamente
-- mostrar primera página
-- navegación siguiente/anterior
-- fullscreen
-- fit to screen
-- fit to width
-- zoom básico
-- persistencia de progreso
-- caché y precarga mínima
-- modo manga si no rompe alcance
+### Opción portable / publicada
 
-No incluye:
-- nube
-- OCR
-- IA
-- scraping
-- catálogo online
-- biblioteca avanzada
-- plugins
-- móvil
-- demasiados formatos desde el inicio
+También puedes ejecutar la aplicación desde la carpeta publicada:
 
-## Convenciones de trabajo
-- mantener el proyecto compilando
-- avanzar en pasos pequeños
-- no mezclar lógica de dominio con UI
-- no abrir frentes fuera de la ronda vigente
-- documentar decisiones importantes
-- justificar dependencias externas
+```text
+src/MangaReader.Presentation.Avalonia/bin/Release/net8.0/win-x64/publish/KomaRoute.exe
+```
 
-## Herramientas de agente
-Este repositorio asume:
-- uso de **Engram** para continuidad y contexto
-- uso de la skill **desktop-apps** para tareas de interfaz
-- uso opcional de la skill complementaria del lector
+Esta publicación es **self-contained**, por lo que incluye el runtime necesario de .NET para Windows x64.
 
-## Documentación clave
-- `AGENTS.md`: reglas operativas para agentes
-- `docs/architecture.md`: arquitectura del sistema
-- `docs/ronda-1.md`: alcance y aceptación de la primera ronda
-- `docs/roadmap.md`: secuencia de rondas futuras
+## Uso básico
 
-## Meta de salida de la Ronda 1
-Una app Avalonia multiplataforma que:
-- abra carpetas de imágenes y CBZ
-- muestre páginas correctamente
-- navegue con fluidez
-- tenga fullscreen y modos básicos de ajuste
-- recuerde progreso
-- deje una base clara para futuras rondas
+### Abrir un CBZ
 
----
+1. Abre KomaRoute.
+2. Ve a:
 
-## Build y Distribución
+   ```text
+   Archivo > Abrir CBZ
+   ```
+
+3. Selecciona el archivo `.cbz`.
+4. La app cargará el cómic y mostrará la primera página.
+
+### Abrir una carpeta
+
+1. Ve a:
+
+   ```text
+   Archivo > Abrir carpeta
+   ```
+
+2. Selecciona una carpeta que contenga imágenes.
+3. KomaRoute ordenará las páginas y las mostrará para lectura.
+
+### Cambiar modo de lectura
+
+Desde el menú:
+
+```text
+Lectura > Modo de lectura
+```
+
+Puedes elegir entre:
+
+- Página única
+- Continuo vertical
+
+### Ajustar tamaño de pantalla
+
+Desde:
+
+```text
+Tamaño de pantalla
+```
+
+Opciones disponibles:
+
+- Ajustar a pantalla
+- Ajustar a ancho
+- Tamaño real
+- Zoom 80%, 100%, 125%, 150% y 200%
+
+### Pantalla completa
+
+Desde:
+
+```text
+Vista > Pantalla completa
+```
+
+## Datos guardados localmente
+
+KomaRoute guarda preferencias y estado local en el perfil del usuario, dentro de la carpeta de datos local de la aplicación. Esto incluye:
+
+- último contenido abierto
+- preferencias de lectura
+- tamaño y posición de ventana
+- estado maximizado
+- lista de cómics recientes
+- progreso de lectura
+
+En Windows, normalmente se encuentra bajo:
+
+```text
+%LOCALAPPDATA%\MangaReader
+```
+
+## Compilar desde código fuente
 
 ### Requisitos
-- .NET 8.0 SDK
-- Windows 10/11 (para.pub)
+
+- .NET 8 SDK
+- Windows 10/11 para generar instalador Windows
+- Inno Setup 6 para crear el instalador
 
 ### Compilar Release
-```bash
-dotnet build src/MangaReader.Presentation.Avalonia/MangaReader.Presentation.Avalonia.csproj -c Release
+
+En algunos entornos puede ser necesario desactivar la telemetría de build de Avalonia para evitar errores de permisos al compilar:
+
+```powershell
+$env:AVALONIA_TELEMETRY_OPTOUT='1'
 ```
 
-El ejecutable se genera en:
-```
-src/MangaReader.Presentation.Avalonia/bin/Release/net8.0/KomaRoute.exe
-```
+Compilar:
 
-### Publicar (self-contained, no requiere .NET instalado)
-```bash
-dotnet publish src/MangaReader.Presentation.Avalonia/MangaReader.Presentation.Avalonia.csproj -c Release -r win-x64 --self-contained true -o src/MangaReader.Presentation.Avalonia/bin/Release/net8.0/win-x64/publish
+```powershell
+dotnet build .\src\MangaReader.Presentation.Avalonia\MangaReader.Presentation.Avalonia.csproj -c Release
 ```
 
-El directorio de salida contiene:
-- `KomaRoute.exe` - ejecutable principal
-- Dependencies runtime de .NET y Avalonia
+### Publicar versión self-contained Windows x64
 
-### Crear Instalador (Windows)
-
-1. **Descargar Inno Setup**: https://jrsoftware.org/isdl.php
-2. **Compilar el script**:
-   ```
-   iscc installer/KomaRoute.iss
-   ```
-3. **Salida**: `installer-output/KomaRoute-1.0.0-Setup.exe`
-
-### Cambiar Icono
-El icono se encuentra en:
-```
-src/MangaReader.Presentation.Avalonia/Assets/app-icon.ico
-src/MangaReader.Presentation.Avalonia/Assets/app-icon.png
+```powershell
+$env:AVALONIA_TELEMETRY_OPTOUT='1'
+dotnet msbuild .\src\MangaReader.Presentation.Avalonia\MangaReader.Presentation.Avalonia.csproj /t:Restore,Publish /p:Configuration=Release /p:RuntimeIdentifier=win-x64 /p:SelfContained=true /m:1 /nr:false /v:minimal
 ```
 
-Para cambiar el icono:
-1. Reemplazar `img/logo.png` con el nuevo logo (recomendado: 256x256 mínimo)
-2. Regenerar los iconos usando PowerShell:
-   ```powershell
-   Add-Type -AssemblyName System.Drawing
-   $png = [System.Drawing.Image]::FromFile("img\logo.png")
-   $icon = [System.Drawing.Icon]::FromHandle($png.GetHicon())
-   $iconStream = [System.IO.File]::Create("src\MangaReader.Presentation.Avalonia\Assets\app-icon.ico")
-   $icon.Save($iconStream)
-   $iconStream.Close()
-   ```
-3. Recompilar la aplicación
+Salida:
+
+```text
+src/MangaReader.Presentation.Avalonia/bin/Release/net8.0/win-x64/publish/
+```
+
+### Crear instalador
+
+Con Inno Setup instalado:
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" .\installer\KomaRoute.iss
+```
+
+Salida:
+
+```text
+installer-output/KomaRoute-1.0.0-Setup.exe
+```
+
+## Ejecutar tests
+
+```powershell
+$env:AVALONIA_TELEMETRY_OPTOUT='1'
+dotnet test .\MangaReader.sln -c Release -v:minimal /m:1 /nr:false
+```
+
+## Arquitectura
+
+El proyecto está organizado en capas:
+
+```text
+src/
+  MangaReader.Domain/
+  MangaReader.Application/
+  MangaReader.Infrastructure/
+  MangaReader.Presentation.Avalonia/
+
+tests/
+  MangaReader.Domain.Tests/
+  MangaReader.Application.Tests/
+  MangaReader.Infrastructure.Tests/
+  MangaReader.Presentation.Avalonia.Tests/
+```
+
+La interfaz usa Avalonia + MVVM. La lógica de lectura y persistencia está separada de la presentación para mantener una base simple y mantenible.
+
+## Estado de la versión
+
+Versión actual:
+
+```text
+v1.0.0
+```
+
+Esta primera versión está orientada a lectura local de manga/cómics, con navegación básica, modos de lectura, ajustes de pantalla y persistencia de preferencias.
