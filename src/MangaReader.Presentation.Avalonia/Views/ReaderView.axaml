@@ -1,0 +1,215 @@
+<UserControl
+    x:Class="MangaReader.Presentation.Avalonia.Views.ReaderView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid RowDefinitions="Auto,Auto,*" Background="#101014">
+    <Menu Grid.Row="0" Background="#171720" Foreground="#E8E8EF">
+      <MenuItem Header="_Archivo">
+        <MenuItem Header="Abrir _CBZ" Command="{Binding OpenFileCommand}" />
+        <MenuItem Header="Abrir _carpeta" Command="{Binding OpenFolderCommand}" />
+        <Separator />
+        <MenuItem Header="_Salir" Command="{Binding ExitCommand}" />
+      </MenuItem>
+
+      <MenuItem Header="_Vista">
+        <MenuItem Header="Página única" Command="{Binding SinglePageModeCommand}" />
+        <MenuItem Header="Continuo vertical" Command="{Binding ContinuousVerticalModeCommand}" />
+        <Separator />
+        <MenuItem Header="Pantalla completa" Command="{Binding ToggleFullscreenCommand}" />
+      </MenuItem>
+
+      <MenuItem Header="_Lectura">
+        <MenuItem Header="Modo de lectura">
+          <MenuItem Header="Página única" Command="{Binding SinglePageModeCommand}" />
+          <MenuItem Header="Continuo vertical" Command="{Binding ContinuousVerticalModeCommand}" />
+        </MenuItem>
+        <MenuItem Header="Velocidad de desplazamiento">
+          <MenuItem Header="50%" Command="{Binding ScrollSpeed50Command}" />
+          <MenuItem Header="75%" Command="{Binding ScrollSpeed75Command}" />
+          <MenuItem Header="100%" Command="{Binding ScrollSpeed100Command}" />
+          <MenuItem Header="125%" Command="{Binding ScrollSpeed125Command}" />
+          <MenuItem Header="150%" Command="{Binding ScrollSpeed150Command}" />
+          <MenuItem Header="200%" Command="{Binding ScrollSpeed200Command}" />
+        </MenuItem>
+      </MenuItem>
+
+      <MenuItem Header="_Tamaño de pantalla">
+        <MenuItem Header="Ajustar a pantalla" Command="{Binding FitToScreenCommand}" />
+        <MenuItem Header="Ajustar a ancho" Command="{Binding FitToWidthCommand}" />
+        <MenuItem Header="Tamaño real" Command="{Binding ActualSizeCommand}" />
+        <Separator />
+        <MenuItem Header="80%" Command="{Binding Zoom80Command}" />
+        <MenuItem Header="100%" Command="{Binding Zoom100Command}" />
+        <MenuItem Header="125%" Command="{Binding Zoom125Command}" />
+        <MenuItem Header="150%" Command="{Binding Zoom150Command}" />
+        <MenuItem Header="200%" Command="{Binding Zoom200Command}" />
+      </MenuItem>
+    </Menu>
+
+    <Border Grid.Row="1" Background="#1A1A22" Padding="8">
+      <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="12">
+        <TextBlock
+            Grid.Column="0"
+            VerticalAlignment="Center"
+            Foreground="#D8D8E0"
+            Text="{Binding ComicTitle}" />
+
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <Button Content="◀" Command="{Binding PreviousPageCommand}" IsEnabled="{Binding CanGoPrevious}" />
+
+          <TextBox
+              Width="58"
+              HorizontalContentAlignment="Center"
+              IsVisible="{Binding IsSinglePage}"
+              Text="{Binding PageNumberInput, Mode=TwoWay}">
+            <TextBox.KeyBindings>
+              <KeyBinding Gesture="Enter" Command="{Binding GoToPageCommand}" />
+            </TextBox.KeyBindings>
+          </TextBox>
+
+          <TextBlock
+              IsVisible="{Binding IsSinglePage}"
+              Foreground="#D8D8E0"
+              VerticalAlignment="Center"
+              Text="/" />
+
+          <TextBlock
+              IsVisible="{Binding IsSinglePage}"
+              Foreground="#D8D8E0"
+              VerticalAlignment="Center"
+              Text="{Binding TotalPages}" />
+
+          <TextBlock
+              IsVisible="{Binding IsContinuousVertical}"
+              Foreground="#D8D8E0"
+              VerticalAlignment="Center"
+              Text="{Binding PageStatus}" />
+
+          <Button
+              Content="Ir"
+              IsVisible="{Binding IsSinglePage}"
+              Command="{Binding GoToPageCommand}" />
+
+          <Button Content="▶" Command="{Binding NextPageCommand}" IsEnabled="{Binding CanGoNext}" />
+        </StackPanel>
+
+        <TextBlock
+            Grid.Column="2"
+            Foreground="#A8A8B3"
+            VerticalAlignment="Center"
+            Text="{Binding ZoomStatus}" />
+
+        <TextBlock
+            Grid.Column="3"
+            Foreground="#A8A8B3"
+            VerticalAlignment="Center"
+            Text="{Binding ScrollSpeedStatus}" />
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="2">
+      <Grid.ContextMenu>
+        <ContextMenu>
+          <MenuItem Header="Opciones de lectura">
+            <MenuItem Header="Página única" Command="{Binding SinglePageModeCommand}" />
+            <MenuItem Header="Continuo vertical" Command="{Binding ContinuousVerticalModeCommand}" />
+          </MenuItem>
+        </ContextMenu>
+      </Grid.ContextMenu>
+
+      <Border
+          IsVisible="{Binding HasNoPage}"
+          HorizontalAlignment="Center"
+          VerticalAlignment="Center"
+          Padding="24"
+          Background="#20202A"
+          CornerRadius="8">
+        <StackPanel Spacing="8">
+          <TextBlock
+              Text="Abre una carpeta con imágenes o un CBZ desde Archivo para empezar a leer."
+              Foreground="#F0F0F5"
+              FontSize="18"
+              HorizontalAlignment="Center" />
+          <TextBlock
+              Text="Shortcuts: ←/→/Espacio navegar, ↑/↓ o rueda desplazar, F11 fullscreen, 1/2 fit."
+              Foreground="#A8A8B3"
+              HorizontalAlignment="Center" />
+        </StackPanel>
+      </Border>
+
+      <Grid IsVisible="{Binding IsSinglePage}">
+        <ScrollViewer
+            x:Name="SinglePageScrollViewer"
+            Background="#08080B"
+            HorizontalScrollBarVisibility="Auto"
+            VerticalScrollBarVisibility="Auto">
+          <Image
+              Source="{Binding CurrentPageImage}"
+              Width="{Binding CurrentZoomedImageWidth}"
+              Height="{Binding CurrentZoomedImageHeight}"
+              Stretch="Uniform"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center" />
+        </ScrollViewer>
+      </Grid>
+
+      <ScrollViewer
+          x:Name="ContinuousScrollViewer"
+          IsVisible="{Binding IsContinuousVertical}"
+          Background="#08080B"
+          HorizontalScrollBarVisibility="Auto"
+          VerticalScrollBarVisibility="Auto">
+        <ItemsControl ItemsSource="{Binding ContinuousPages}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border
+                  Margin="0,0,0,10"
+                  Width="{Binding DisplayWidth}"
+                  Height="{Binding DisplayHeight}"
+                  HorizontalAlignment="Center"
+                  Background="#181820">
+                <Image
+                    Source="{Binding Image}"
+                    Width="{Binding DisplayWidth}"
+                    Height="{Binding DisplayHeight}"
+                    Stretch="Uniform"
+                    HorizontalAlignment="Center" />
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+
+      <Border
+          IsVisible="{Binding IsLoading}"
+          HorizontalAlignment="Stretch"
+          VerticalAlignment="Bottom"
+          Background="#DD171720"
+          Padding="12">
+        <Grid RowDefinitions="Auto,Auto" RowSpacing="6">
+          <TextBlock
+              Text="{Binding LoadingMessage}"
+              Foreground="#F0F0F5"
+              FontWeight="SemiBold" />
+          <ProgressBar
+              Grid.Row="1"
+              Minimum="0"
+              Maximum="100"
+              Value="{Binding LoadingProgress}"
+              IsIndeterminate="{Binding IsLoadingIndeterminate}" />
+        </Grid>
+      </Border>
+
+      <Border
+          IsVisible="{Binding HasError}"
+          HorizontalAlignment="Center"
+          VerticalAlignment="Bottom"
+          Margin="16"
+          Padding="12"
+          Background="#8C331F"
+          CornerRadius="6">
+        <TextBlock Text="{Binding ErrorMessage}" Foreground="White" />
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>

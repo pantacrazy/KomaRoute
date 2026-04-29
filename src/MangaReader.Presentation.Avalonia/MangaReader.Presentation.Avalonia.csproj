@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\MangaReader.Application\MangaReader.Application.csproj" />
+    <ProjectReference Include="..\MangaReader.Domain\MangaReader.Domain.csproj" />
+    <ProjectReference Include="..\MangaReader.Infrastructure\MangaReader.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.14" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.14" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.14" />
+  </ItemGroup>
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationIcon>Assets\app-icon.ico</ApplicationIcon>
+    <AssemblyName>KomaRoute</AssemblyName>
+    <Version>1.0.0</Version>
+    <Product>KomaRoute</Product>
+    <Company>KomaRoute</Company>
+    <Description>Manga and Comic Reader for Desktop</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\app-icon.ico" />
+  </ItemGroup>
+</Project>
