@@ -90,3 +90,7 @@ coverage/
 # === Avalonia / UI ===
 [Aa]ssets/
 [Aa]ssets.*/
+
+docs/
+trash/
+img/
